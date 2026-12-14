@@ -4,16 +4,15 @@ import {
   BadgeDollarSign,
   Building2,
   ChartNoAxesCombined,
-  CircleCheckBig,
   HandCoins,
   KeyRound,
-  ShieldCheck,
   Star,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { buildMeta, heroBackgroundVideo, overviewImage } from "@/lib/site-content";
+import { buildMeta, overviewImage } from "@/lib/site-content";
 import { getProjectsByCategory, projects } from "@/lib/project-data";
+import { HeroKinetic } from "@/components/site/hero-kinetic";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -96,64 +95,10 @@ function Index() {
 
   return (
     <>
-      <section className="site-section pb-14 pt-5 md:pb-18 md:pt-7 lg:pb-20 lg:pt-8">
-        <div className="site-container">
-          <div className="hero-frame min-h-[40rem] md:min-h-[44rem]">
-            <video
-              className="absolute inset-0 h-full w-full object-cover"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-            >
-              <source src={heroBackgroundVideo} type="video/mp4" />
-            </video>
-            <div className="hero-overlay absolute inset-0" />
-
-            <div className="relative z-10 grid min-h-[40rem] items-end gap-8 px-6 py-10 sm:px-8 md:min-h-[44rem] md:px-10 md:py-12 lg:grid-cols-[1.1fr_0.55fr] lg:px-14 lg:py-14">
-              <div className="max-w-3xl self-center">
-                <span className="eyebrow text-primary-foreground/80">Premium Real Estate Service</span>
-                <h1 className="display-title max-w-4xl">Helping You Buy &amp; Sell Real Estate with Confidence</h1>
-                <p className="mt-6 max-w-2xl text-base leading-8 text-primary-foreground/82 md:text-lg">
-                  A more refined way to explore Oviedo Properties — real developments, stronger trust signals, and a cleaner path to serious inquiry.
-                </p>
-
-                <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-                  <Button asChild size="lg" variant="hero" className="rounded-full px-8">
-                    <Link to="/contact">Book a Consultation</Link>
-                  </Button>
-                  <Button asChild size="lg" variant="inverse" className="rounded-full px-8">
-                    <Link to="/residential">View Listings</Link>
-                  </Button>
-                </div>
-
-                <div className="mt-8 flex flex-wrap gap-3 text-sm text-primary-foreground/82">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/16 bg-white/8 px-4 py-2 backdrop-blur-sm">
-                    <ShieldCheck size={16} />
-                    <span>Trusted real portfolio</span>
-                  </div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/16 bg-white/8 px-4 py-2 backdrop-blur-sm">
-                    <CircleCheckBig size={16} />
-                    <span>Premium presentation</span>
-                  </div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/16 bg-white/8 px-4 py-2 backdrop-blur-sm">
-                    <Star size={16} className="fill-current" />
-                    <span>Clear next steps</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid gap-4 self-end">
-                {trustStats.map((item) => (
-                  <div key={item.label} className="metric-card">
-                    <p className="text-3xl font-semibold text-primary-foreground md:text-4xl">{item.value}</p>
-                    <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground/68">{item.label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+      {/* HERO — Hero工廠 H03 kinetic statement slider */}
+      <section className="pb-14 pt-5 md:pb-18 md:pt-7 lg:pb-20 lg:pt-8">
+        <div className="mx-auto w-full max-w-[1600px] px-3 md:px-5">
+          <HeroKinetic />
         </div>
       </section>
 
