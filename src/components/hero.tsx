@@ -219,9 +219,9 @@ export function Hero() {
                   <div data-in className="mt-5 flex flex-wrap gap-3 md:mt-7">{s.ctas}</div>
                 </div>
                 <div className="relative order-1 min-h-0 lg:order-2">
-                  <Stack paused={i !== cur} onPick={setFloor} className="absolute inset-x-0 bottom-[-6px] top-3 h-[calc(100%+3px)] w-full max-md:left-[18%] max-md:w-[82%] lg:top-6" />
+                  <div className="absolute bottom-[-4px] right-0 top-3 w-full max-md:w-[82%] lg:bottom-16 lg:top-6 lg:w-[80%]"><Stack paused={i !== cur} onPick={setFloor} className="h-full w-full" /></div>
                   {/* the floor being read */}
-                  <p aria-live="polite" className="absolute left-0 top-6 max-w-[40%] text-[14px] leading-snug text-haze max-md:hidden lg:top-10 lg:left-2 lg:max-w-[34%]">
+                  <p aria-live="polite" className="absolute left-0 top-6 max-w-[40%] text-[14px] leading-snug text-haze max-md:hidden lg:top-10 lg:left-0 lg:max-w-[30%]">
                     {floor ? (
                       <>
                         <span className="tnum label text-mint">Floor {String(fi + 1).padStart(2, "0")}</span><br />
