@@ -1,36 +1,18 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
+// This config package already includes the following — do NOT add them manually
 // or the app will break with duplicate plugins:
-//   - tanstackStart, viteReact, tailwindcss, tsConfigPaths, cloudflare (build-only),
-//     componentTagger (dev-only), VITE_* env injection, @ path alias, React/TanStack dedupe,
-//     error logger plugins, and sandbox detection (port/host/strictPort).
-// You can pass additional config via defineConfig({ vite: { ... } }) if needed.
+//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
+//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
+//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
+// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
+// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
+// hosting already compresses at the edge.
+// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import fs from "node:fs";
-import path from "node:path";
 
 export default defineConfig({
   tanstackStart: {
-    spa: {
-      enabled: true,
-      prerender: {
-        outputPath: "/index",
-      },
-    },
-  },
-  vite: {
-    plugins: [
-      {
-        name: "copy-server-index",
-        writeBundle(options) {
-          if (options.dir && path.basename(options.dir) === "server") {
-            const src = path.join(options.dir, "index.js");
-            const dest = path.join(options.dir, "server.js");
-            if (fs.existsSync(src)) {
-              fs.copyFileSync(src, dest);
-            }
-          }
-        },
-      },
-    ],
+    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+    // nitro/vite builds from this
+    server: { entry: "server" },
   },
 });

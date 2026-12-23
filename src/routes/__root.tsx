@@ -1,83 +1,84 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  Outlet,
+  createRootRouteWithContext,
+  useRouter,
+  HeadContent,
+  Scripts,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 
-import { SiteLayout } from "@/components/site/site-layout";
 import appCss from "../styles.css?url";
+import { Layout, Loader } from "@/components/site-chrome";
+import { NotFound } from "@/components/not-found";
+import { PREVIEW_MODE, SITE_LANG, SITE_NAME } from "@/lib/site";
+import { PreviewGuard } from "@/components/preview-guard";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-5">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you&apos;re looking for doesn&apos;t exist or may have moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:brightness-110"
-          >
-            Go home
-          </Link>
-        </div>
+    <Layout>
+      <NotFound />
+    </Layout>
+  );
+}
+
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
+  console.error(error);
+  const router = useRouter();
+  return (
+    <div className="flex min-h-screen items-center justify-center px-4 text-center">
+      <div>
+        <h1 className="text-xl font-semibold">This page didn't load</h1>
+        <button
+          className="mt-4 underline"
+          onClick={() => {
+            router.invalidate();
+            reset();
+          }}
+        >
+          Try again
+        </button>
       </div>
     </div>
   );
 }
 
-export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Never put og:image here — only the homepage carries the share image.
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Oviedo Properties" },
-      {
-        name: "description",
-        content:
-          "Oviedo Properties is a leading real estate development and construction company in Surrey, BC, specializing in sustainable commercial, residential, and rental property solutions.",
-      },
-      { name: "author", content: "Oviedo Properties" },
-      { property: "og:title", content: "Oviedo Properties" },
-      {
-        property: "og:description",
-        content:
-          "Integrated development and construction solutions for residential, commercial, and rental properties in Surrey, British Columbia.",
-      },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Oviedo Properties" },
-      { name: "description", content: "Oviedo Properties builds sustainable commercial, residential, and rental properties in Surrey, BC." },
-      { property: "og:description", content: "Oviedo Properties builds sustainable commercial, residential, and rental properties in Surrey, BC." },
-      { name: "twitter:description", content: "Oviedo Properties builds sustainable commercial, residential, and rental properties in Surrey, BC." },
-      { property: "og:image", content: "/og-image.jpg" },
-      { name: "twitter:image", content: "/og-image.jpg" },
+      { property: "og:site_name", content: SITE_NAME },
+      ...(PREVIEW_MODE ? [{ name: "robots", content: "noindex, nofollow" }] : []),
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap",
-      },
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
+  errorComponent: ErrorComponent,
 });
+
+// Loader runs once per session and never for reduced motion. Set before first paint, so no flash.
+const LOADER_JS = `try{if(!sessionStorage.ovbld&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.ovbld=1;document.documentElement.classList.add("ld")}}catch(e){}`;
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang={SITE_LANG} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: LOADER_JS }} />
         <HeadContent />
       </head>
       <body>
+        <Loader />
         {children}
         <Scripts />
       </body>
@@ -86,9 +87,11 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  const { queryClient } = Route.useRouteContext();
   return (
-    <SiteLayout>
+    <QueryClientProvider client={queryClient}>
       <Outlet />
-    </SiteLayout>
+      {PREVIEW_MODE && <PreviewGuard />}
+    </QueryClientProvider>
   );
 }
