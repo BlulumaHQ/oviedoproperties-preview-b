@@ -68,7 +68,7 @@ function Coming() {
   const reel = useRef<HTMLUListElement>(null);
   const nudge = (d: number) => reel.current?.scrollBy({ left: d * Math.min(420, reel.current.clientWidth * 0.8), behavior: "smooth" });
   return (
-    <section ref={ref} id="coming" className="floors relative bg-chalk py-20 md:py-28">
+    <section ref={ref} id="coming" className="roof floors relative bg-chalk pb-20 md:pb-28" style={{ ["--pt" as string]: "88px" }}>
       <div className="wrap">
         <div className="rv flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -115,7 +115,7 @@ function Leasing() {
         <div>
           <div className="rv">
             <p className="label text-mint">Commercial · Now leasing</p>
-            <h2 className="mt-3 max-w-[13ch] text-[46px] md:text-[68px]">Retail and office, <span className="text-mint">ready to lease.</span></h2>
+            <h2 className="mt-3 max-w-[13ch] text-[46px] md:text-[68px]">Open your doors <span className="text-mint">with us.</span></h2>
           </div>
           <ul className="mt-10 border-t border-haze/25">
             {leasing.map((p, i) => (
@@ -134,7 +134,7 @@ function Leasing() {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Magnetic><a href="#contact" className="btn btn-mint">Leasing enquiry</a></Magnetic>
+            <Magnetic><a href="#contact" className="btn btn-mint">Ask about a space</a></Magnetic>
             <a href={FACTS.phoneHref} className="btn btn-ghost">Call {FACTS.phone}</a>
           </div>
         </div>
@@ -202,7 +202,7 @@ function Contact() {
         <div className="rv">
           <p className="label text-mint">Contact</p>
           <h2 className="mt-3 max-w-[12ch] text-[46px] md:text-[68px]">Tell us what <span className="text-mint">you're building.</span></h2>
-          <p className="mt-6 max-w-[44ch] text-[18px] leading-[1.7] text-haze">A home, a commercial space, a rental or a partnership: our team will get back to you.</p>
+          <p className="mt-6 max-w-[44ch] text-[18px] leading-[1.7] text-haze">Buying, leasing, renting or building with us: send a note or call, and a real person from our Surrey office will answer.</p>
           <a href={FACTS.phoneHref} className="tnum mt-8 block font-display text-[48px] font-bold leading-none text-chalk no-underline hover:text-mint md:text-[64px]">{FACTS.phone}</a>
           <a href={`mailto:${FACTS.email}`} className="ulink mt-4 inline-block break-all text-[18px] text-chalk">{FACTS.email}</a>
           <p className="mt-6 text-[17px] text-haze"><a href={FACTS.mapUrl} target="_blank" rel="noopener" className="no-underline hover:text-mint">{FACTS.street}, {FACTS.city} {FACTS.postal}</a></p>
@@ -237,8 +237,8 @@ export function Home() {
   return (
     <Layout>
       <Hero />
-      <About />
       <Coming />
+      <About />
       <Leasing />
       <Homes />
       <Contact />

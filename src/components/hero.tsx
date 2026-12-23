@@ -216,6 +216,7 @@ export function Hero() {
                     <Split text={s.title} fx={s.fx} /> <span className="text-mint"><Split text={s.accent} fx={s.fx} /></span>
                   </h1>
                   <p data-in className="mt-4 max-w-[46ch] text-[16px] leading-[1.6] text-haze max-md:hidden md:text-[18px] [@media(max-height:700px)]:hidden">{s.body}</p>
+                  <p data-in className="mt-3 text-[16px] leading-[1.5] text-haze md:hidden">Development and construction in Surrey, BC: homes, commercial space and rentals.</p>
                   <div data-in className="mt-5 flex flex-wrap gap-3 md:mt-7">{s.ctas}</div>
                 </div>
                 <div className="relative order-1 min-h-0 lg:order-2">
@@ -224,11 +225,11 @@ export function Hero() {
                   <p aria-live="polite" className="absolute left-0 top-6 max-w-[40%] text-[14px] leading-snug text-haze max-md:hidden lg:top-10 lg:left-0 lg:max-w-[30%]">
                     {floor ? (
                       <>
-                        <span className="tnum label text-mint">Floor {String(fi + 1).padStart(2, "0")}</span><br />
+                        <span className="tnum label text-mint">Floor {String(fi + 1).padStart(2, "0")} / {FLOORS.length} · one project per floor</span><br />
                         <span className="font-display text-[26px] uppercase leading-none text-chalk">{floor.name}</span><br />
                         {floor.status}{floor.size ? ` · ${floor.size}` : ""}{floor.place ? ` · ${floor.place}` : ""}
                       </>
-                    ) : <>Point at a floor.<br />Outlined floors are coming soon.</>}
+                    ) : <>Each floor is one of our projects.<br />Point at one; outlined floors are coming soon.</>}
                   </p>
                 </div>
               </div>

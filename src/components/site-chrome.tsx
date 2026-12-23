@@ -22,6 +22,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2 md:gap-3">
+          <a href={FACTS.phoneHref} className="tnum hidden text-[16px] font-semibold no-underline hover:text-mint lg:block">{FACTS.phone}</a>
           <a href="#contact" className="btn btn-mint !min-h-[44px] !px-5 !text-[15px] max-md:hidden">Get in touch</a>
           <button
             className="grid h-11 w-11 place-items-center xl:hidden"
